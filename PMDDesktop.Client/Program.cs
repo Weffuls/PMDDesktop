@@ -1,5 +1,7 @@
 ﻿using System.Security.Cryptography;
 using PMDDesktop.Client.Engine;
+using PMDDesktop.Client.Engine.UI;
+using PMDDesktop.Client.Engine.UI.Lists;
 
 namespace PMDDesktop.Client;
 
@@ -9,11 +11,8 @@ internal static class Program
 	private static int Main(string[] args)
 	{
 
-		EngineGame engine = new();
+		ClientEngine engine = new();
 
-		CreateDemoWindow(engine);
-		CreateDemoWindow(engine);
-		CreateDemoWindow(engine);
 		CreateDemoWindow(engine);
 		CreateDemoWindow(engine);
 
@@ -23,15 +22,22 @@ internal static class Program
 
 	}
 
-	private static void CreateDemoWindow(EngineGame engine)
+	private static void CreateDemoWindow(ClientEngine engine)
 	{
 
 		EngineWindowCreateProperties properties = new()
 		{
-			Type = (EngineWindowCreateProperties.WindowType)Math.Abs(Random.Shared.Next() % 3)
+			Type = EngineWindowCreateProperties.WindowType.BasicResizable
 		};
 
-		engine.CreateWindow(properties);
+		EngineWindow window = engine.CreateWindow(properties);
+
+		if (window.Root is LayerStack stack)
+		{
+
+			stack.Add(new ButtonFrame(new Placeholder()));
+
+		}
 
 	}
 
