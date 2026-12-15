@@ -166,14 +166,14 @@ public class EngineWindow : IElementParent, IDisposable
 		Renderer.RenderTexture(renderTexture, new FRect(FPoint.Zero, renderTexture.Size), new FRect(renderOffset, renderSize));
 
 #if DEBUG
-		RenderDebugInfo();
+		RenderDebugInfo(renderOffset);
 #endif
 
 		Renderer.Present();
 
 	}
 
-	private void RenderDebugInfo()
+	private void RenderDebugInfo(FPoint renderOffset)
 	{
 
 		Renderer.ClipRect = new(Point.Zero, window.Size);
@@ -187,7 +187,7 @@ public class EngineWindow : IElementParent, IDisposable
 			Rect rect = element.GetWindowRelativeRect();
 			Point truePoint = rect.Position * Engine.Scale;
 
-			Renderer.RenderDebugText(truePoint.X, truePoint.Y, element.GetType().Name);
+			Renderer.RenderDebugText(truePoint.X + renderOffset.X, truePoint.Y + renderOffset.Y, element.GetType().Name);
 
 			if (element is IElementParent parent)
 				foreach (UIElement child in parent.GetChildren())
