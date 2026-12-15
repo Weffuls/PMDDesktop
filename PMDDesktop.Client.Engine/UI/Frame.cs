@@ -5,8 +5,6 @@ namespace PMDDesktop.Client.Engine.UI;
 public class Frame : UIElement, IElementParent
 {
 
-	public static readonly int padding = 2;
-
 	public UIElement ContainedElement { get => parentLock.LockedElement; set => SetNewContainedElement(value); }
 	private ParentLock parentLock;
 
@@ -69,14 +67,14 @@ public class Frame : UIElement, IElementParent
 
 	private Rect CalculatedContainedSize()
 	{
-		return new Rect(Point.One * padding, Rect.Size - Point.One * padding * 2);
+		return new Rect(Point.One, Rect.Size - Point.One * 2);
 	}
 
 	protected void CalculatePreferredSize()
 	{
 
 		Point contained = ContainedElement?.PreferredSize ?? Point.One;
-		PreferredSize = new(contained.X + padding * 2, contained.Y * padding * 2);
+		PreferredSize = new(contained.X + 2, contained.Y + 2);
 
 	}
 
