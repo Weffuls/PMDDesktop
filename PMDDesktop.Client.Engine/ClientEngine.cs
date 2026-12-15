@@ -1,4 +1,4 @@
-using CSDL;
+﻿using CSDL;
 
 namespace PMDDesktop.Client.Engine;
 
@@ -7,6 +7,7 @@ public sealed class ClientEngine
 
 	public enum EngineState { Updating, Rendering, Destroying, Exiting }
 	public EngineState State = EngineState.Updating;
+	public int Scale { get; set; } = 8;
 	private Queue<EngineWindow> renderQueue = [];
 
 	static ClientEngine()

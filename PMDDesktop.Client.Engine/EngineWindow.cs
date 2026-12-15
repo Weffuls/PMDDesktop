@@ -11,10 +11,11 @@ public class EngineWindow : IElementParent, IDisposable
 
 	internal Renderer Renderer { get; private set; }
 	protected Window window;
+	protected Texture renderTexture;
 	public ClientEngine Engine { get; private set; }
 	public bool Transparent { get; private init; }
 	public UIElement Root { get => rootLock.LockedElement; set => SetNewRoot(value); }
-	public Rect Rect => new(window.Position, window.Size);
+	public Rect Rect => new(window.Position / Engine.Scale, CalculateRenderTextureSize());
 	private ParentLock rootLock;
 
 	public bool Disposed { get; private set; } = false;
@@ -34,6 +35,10 @@ public class EngineWindow : IElementParent, IDisposable
 			Vsync = 0,
 			ClearColor = Transparent ? Color.Transparent : Color.DarkGrey
 		};
+
+		CreateRenderTexture();
+		if (renderTexture is null)
+			throw new Exception($"{nameof(renderTexture)} was null after EngineWindow creation. This should not happen.");
 
 		Root = root ?? new LayerStack();
 		if (rootLock is null)
@@ -81,7 +86,9 @@ public class EngineWindow : IElementParent, IDisposable
 		if (!IsThisMyEvent(ref @event, EventType.WindowResized))
 			return false;
 
-		Root.Rect = new(Point.Zero, new Point(@event.Window.Data1, @event.Window.Data2));
+		Root.Rect = new(Point.Zero, CalculateRenderTextureSize());
+
+		RequestRender();
 
 		return true;
 
@@ -103,14 +110,64 @@ public class EngineWindow : IElementParent, IDisposable
 
 	#region Rendering
 
+	/// <summary>
+	/// <para>This function sets <see cref="renderTexture"/> to a new texture, and makes sure its big enough for the window.</para>
+	/// <para>It does not create a new renderTexture whenever the current texture already matches the size of the required texture, it will discard the old <see cref="renderTexture"/> if needed.</para>
+	/// </summary>
+	private void CreateRenderTexture()
+	{
+
+		Point size = CalculateRenderTextureSize();
+
+		if (renderTexture != null)
+		{
+
+			// There has to be a better way, but .Size returns FPoint for some reason...
+			Point currentSize = new((int)renderTexture.Properties.Width.Get(), (int)renderTexture.Properties.Height.Get());
+
+			if (currentSize == size)
+				return;
+
+			renderTexture.Dispose();
+
+		}
+
+		renderTexture = Renderer.CreateTexture(PixelFormat.RGBA4444, TextureAccess.Target, size.X, size.Y);
+
+	}
+
+	/// <summary>
+	/// <para>Figures out what the best size for <see cref="renderTexture"/> would be and returns it.</para>
+	/// </summary>
+	private Point CalculateRenderTextureSize()
+	{
+
+		return window.Size / Engine.Scale;
+
+	}
+
 	internal void Render()
 	{
+
+		CreateRenderTexture();
+
+		Renderer.SetTarget(renderTexture);
 
 		Renderer.Clear();
 
 		Root.Render();
 
+		Renderer.SetTarget(null);
+
+		Renderer.Clear();
+
+		FPoint renderSize = (FPoint)CalculateRenderTextureSize() * Engine.Scale;
+		FPoint renderOffset = (FPoint)((window.Size - new Point((int)renderSize.X, (int)renderSize.Y)) / 2);
+		Renderer.RenderTexture(renderTexture, new FRect(FPoint.Zero, renderTexture.Size), new FRect(renderOffset, renderSize));
+
+#if DEBUG
 		RenderDebugInfo();
+#endif
 
 		Renderer.Present();
 
@@ -121,6 +178,21 @@ public class EngineWindow : IElementParent, IDisposable
 
 		Renderer.ClipRect = new(Point.Zero, window.Size);
 		Renderer.DrawColor = Color.Red;
+
+		Stack<UIElement> elementStack = [];
+		elementStack.Push(Root);
+
+		while (elementStack.TryPop(out UIElement? element))
+		{
+			Rect rect = element.GetWindowRelativeRect();
+			Point truePoint = rect.Position * Engine.Scale;
+
+			Renderer.RenderDebugText(truePoint.X, truePoint.Y, element.GetType().Name);
+
+			if (element is IElementParent parent)
+				foreach (UIElement child in parent.GetChildren())
+					elementStack.Push(child);
+		}
 
 		Renderer.RenderDebugText(0.0f, window.Size.Y - 7.0f, CSDL.Timer.GetPerformanceCounter().ToString());
 
@@ -144,11 +216,11 @@ public class EngineWindow : IElementParent, IDisposable
 	EngineWindow? IElementParent.Window => this;
 	Rect IElementParent.GetWindowClippingArea()
 	{
-		return new(Point.Zero, window.Size);
+		return new(Point.Zero, CalculateRenderTextureSize());
 	}
 	Rect IElementParent.GetWindowRelativeRect()
 	{
-		return new(Point.Zero, window.Size);
+		return new(Point.Zero, CalculateRenderTextureSize());
 	}
 
 	#endregion IElementParent
@@ -164,7 +236,7 @@ public class EngineWindow : IElementParent, IDisposable
 		}
 
 		element.Parent = this;
-		element.Rect = new(Point.Zero, window.Size);
+		element.Rect = new(Point.Zero, CalculateRenderTextureSize());
 		rootLock = new(this, element);
 		rootLock.Lock();
 	}
@@ -179,6 +251,7 @@ public class EngineWindow : IElementParent, IDisposable
 		{
 
 			UnwatchCSDLEvents();
+			renderTexture?.Dispose();
 			window.DestroyWindowSurface();
 			window.Dispose();
 			Disposed = true;

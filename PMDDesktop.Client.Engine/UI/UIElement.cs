@@ -142,11 +142,6 @@ public abstract class UIElement
 
 		RenderSelf(renderer);
 
-		// Post-render fixups
-		// Debugging purposes. Should be removed later.
-		renderer.DrawColor = Color.White;
-		//renderer.RenderDebugText(windowRect.X, windowRect.Y, GetType().Name);
-
 	}
 
 	protected abstract void RenderSelf(Renderer renderer);
