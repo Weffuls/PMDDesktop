@@ -31,7 +31,7 @@ public abstract class Wrapper : UIElement, IElementParent
 
 	private void ResizeChild()
 	{
-		ContainedElement.Rect = CalculateContainedRect();
+		UpdateContainedRect();
 	}
 
 	protected override void RenderSelf(Renderer renderer)
@@ -53,7 +53,7 @@ public abstract class Wrapper : UIElement, IElementParent
 		element.Parent = this;
 		parentLock = new(this, element);
 		parentLock.Lock();
-		element.Rect = CalculateContainedRect();
+		UpdateContainedRect();
 		element.PreferredSizeChanged += UpdatePreferredSize;
 	}
 
@@ -63,7 +63,12 @@ public abstract class Wrapper : UIElement, IElementParent
 			yield return ContainedElement;
 	}
 
-	private void UpdatePreferredSize()
+	protected void UpdateContainedRect()
+	{
+		ContainedElement.Rect = CalculateContainedRect();
+	}
+
+	protected void UpdatePreferredSize()
 	{
 		PreferredSize = CalculatePreferredSize();
 	}

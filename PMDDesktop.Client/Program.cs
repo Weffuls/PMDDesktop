@@ -47,8 +47,10 @@ internal static class Program
 	private static Aligner CreateExampleAligner(Aligner.HorizontalAlignment horizontal, Aligner.VerticalAlignment vertical)
 	{
 		Placeholder placeholder = new();
-		Frame frame = new(placeholder);
-		return new(frame, horizontal, vertical);
+		Padder innerPadder = new(placeholder);
+		Frame frame = new(innerPadder);
+		Padder outerPadder = new(frame);
+		return new(outerPadder, horizontal, vertical);
 	}
 
 }
