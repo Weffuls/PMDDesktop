@@ -1,4 +1,5 @@
 ﻿using CSDL;
+using PMDDesktop.Client.Engine.UI;
 
 namespace PMDDesktop.Client.Engine;
 
@@ -7,7 +8,7 @@ public sealed class ClientEngine
 
 	public enum EngineState { Updating, Rendering, Destroying, Exiting }
 	public EngineState State = EngineState.Updating;
-	public int Scale { get; set; } = 8;
+	public int Scale { get; set; } = 3;
 	private Queue<EngineWindow> renderQueue = [];
 
 	static ClientEngine()
@@ -26,10 +27,10 @@ public sealed class ClientEngine
 
 	}
 
-	public EngineWindow CreateWindow(EngineWindowCreateProperties properties)
+	public EngineWindow CreateWindow(EngineWindowCreateProperties properties, UIElement? rootElement = null)
 	{
 
-		EngineWindow newWindow = new(this, properties);
+		EngineWindow newWindow = new(this, properties, rootElement);
 
 		return newWindow;
 

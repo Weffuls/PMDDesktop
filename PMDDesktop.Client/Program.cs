@@ -2,6 +2,7 @@
 using PMDDesktop.Client.Engine;
 using PMDDesktop.Client.Engine.UI;
 using PMDDesktop.Client.Engine.UI.Lists;
+using PMDDesktop.Client.Engine.UI.Wrappers;
 
 namespace PMDDesktop.Client;
 
@@ -13,8 +14,8 @@ internal static class Program
 
 		ClientEngine engine = new();
 
-		CreateDemoWindow(engine);
-		CreateDemoWindow(engine);
+		CreateDemoWindow(engine, true);
+		CreateDemoWindow(engine, false);
 
 		engine.Run();
 
@@ -22,7 +23,7 @@ internal static class Program
 
 	}
 
-	private static void CreateDemoWindow(ClientEngine engine)
+	private static void CreateDemoWindow(ClientEngine engine, bool Horizontal)
 	{
 
 		EngineWindowCreateProperties properties = new()
@@ -30,15 +31,24 @@ internal static class Program
 			Type = EngineWindowCreateProperties.WindowType.BasicResizable
 		};
 
-		EngineWindow window = engine.CreateWindow(properties);
+		SequentialList list = [
+			CreateExampleAligner(Aligner.HorizontalAlignment.Left, Aligner.VerticalAlignment.Top),
+			CreateExampleAligner(Aligner.HorizontalAlignment.Center, Aligner.VerticalAlignment.Center),
+			CreateExampleAligner(Aligner.HorizontalAlignment.Right, Aligner.VerticalAlignment.Bottom),
+			CreateExampleAligner(Aligner.HorizontalAlignment.Stretch, Aligner.VerticalAlignment.Stretch),
+		];
 
-		if (window.Root is LayerStack stack)
-		{
+		list.Horizontal = Horizontal;
 
-			stack.Add(new ButtonFrame(new Placeholder()));
+		engine.CreateWindow(properties, list);
 
-		}
+	}
 
+	private static Aligner CreateExampleAligner(Aligner.HorizontalAlignment horizontal, Aligner.VerticalAlignment vertical)
+	{
+		Placeholder placeholder = new();
+		Frame frame = new(placeholder);
+		return new(frame, horizontal, vertical);
 	}
 
 }

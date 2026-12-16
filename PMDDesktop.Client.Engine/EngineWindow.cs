@@ -15,7 +15,7 @@ public class EngineWindow : IElementParent, IDisposable
 	public ClientEngine Engine { get; private set; }
 	public bool Transparent { get; private init; }
 	public UIElement Root { get => rootLock.LockedElement; set => SetNewRoot(value); }
-	public Rect Rect => new(window.Position / Engine.Scale, CalculateRenderTextureSize());
+	public FRect Rect => new((FPoint)window.Position / Engine.Scale, (FPoint)window.Size / Engine.Scale);
 	private ParentLock rootLock;
 
 	public bool Disposed { get; private set; } = false;
