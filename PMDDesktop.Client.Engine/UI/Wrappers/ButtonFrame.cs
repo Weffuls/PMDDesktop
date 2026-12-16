@@ -1,6 +1,6 @@
 ﻿using CSDL.Video;
 
-namespace PMDDesktop.Client.Engine.UI;
+namespace PMDDesktop.Client.Engine.UI.Wrappers;
 
 public class ButtonFrame : Frame
 {

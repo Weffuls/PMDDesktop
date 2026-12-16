@@ -1,24 +1,26 @@
 ﻿using CSDL.Video;
 
-namespace PMDDesktop.Client.Engine.UI;
+namespace PMDDesktop.Client.Engine.UI.Wrappers;
 
-public class Frame : UIElement, IElementParent
+public abstract class Wrapper : UIElement, IElementParent
 {
 
 	public UIElement ContainedElement { get => parentLock.LockedElement; set => SetNewContainedElement(value); }
 	private ParentLock parentLock;
 
-	public Frame(UIElement initalElement)
+	public Wrapper(UIElement initalElement)
 	{
 
 		ContainedElement = initalElement;
 
-		initalElement?.Parent = this;
+		initalElement.Parent = this;
 
 		Resized += OnResized;
 
 		if (parentLock is null)
 			throw new Exception($"{nameof(ParentLock)} should not be null after creating {this}");
+
+		UpdatePreferredSize();
 
 	}
 
@@ -29,16 +31,13 @@ public class Frame : UIElement, IElementParent
 
 	private void ResizeChild()
 	{
-		ContainedElement?.Rect = CalculatedContainedSize();
+		ContainedElement.Rect = CalculateContainedRect();
 	}
 
 	protected override void RenderSelf(Renderer renderer)
 	{
 
-		renderer.DrawColor = Color.Blue;
-		renderer.RenderRect((FRect)GetWindowRelativeRect());
-
-		ContainedElement?.Render();
+		ContainedElement.Render();
 
 	}
 
@@ -48,15 +47,14 @@ public class Frame : UIElement, IElementParent
 		{
 			parentLock.Release();
 			element.Parent = null;
-			element.PreferredSizeChanged -= CalculatePreferredSize;
+			element.PreferredSizeChanged -= UpdatePreferredSize;
 		}
 
 		element.Parent = this;
 		parentLock = new(this, element);
 		parentLock.Lock();
-		element.Rect = CalculatedContainedSize();
-		element.PreferredSizeChanged += CalculatePreferredSize;
-
+		element.Rect = CalculateContainedRect();
+		element.PreferredSizeChanged += UpdatePreferredSize;
 	}
 
 	IEnumerable<UIElement> IElementParent.GetChildren()
@@ -65,17 +63,12 @@ public class Frame : UIElement, IElementParent
 			yield return ContainedElement;
 	}
 
-	private Rect CalculatedContainedSize()
+	private void UpdatePreferredSize()
 	{
-		return new Rect(Point.One, Rect.Size - Point.One * 2);
+		PreferredSize = CalculatePreferredSize();
 	}
 
-	protected void CalculatePreferredSize()
-	{
-
-		Point contained = ContainedElement?.PreferredSize ?? Point.One;
-		PreferredSize = new(contained.X + 2, contained.Y + 2);
-
-	}
+	protected abstract Rect CalculateContainedRect();
+	protected abstract Point CalculatePreferredSize();
 
 }
