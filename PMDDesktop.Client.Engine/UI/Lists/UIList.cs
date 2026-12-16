@@ -8,7 +8,7 @@ public abstract class UIList : UIElement, IElementParent, IList<UIElement>
 
 	public event Action<UIElement>? ChildAdded;
 	public event Action<UIElement>? ChildRemoved;
-	public event Action? OnListUpdated;
+	public event Action? ListUpdated;
 
 	public int Count => locks.Count;
 	public bool IsReadOnly => false;
@@ -36,7 +36,7 @@ public abstract class UIList : UIElement, IElementParent, IList<UIElement>
 	public void Add(UIElement item)
 	{
 		locks.Add(AddParentLock(item));
-		OnListUpdated?.Invoke();
+		ListUpdated?.Invoke();
 	}
 
 	public void Clear()
@@ -49,7 +49,7 @@ public abstract class UIList : UIElement, IElementParent, IList<UIElement>
 			RemoveParentLock(parentLock);
 		locks.Clear();
 
-		OnListUpdated?.Invoke();
+		ListUpdated?.Invoke();
 	}
 
 	public bool Contains(UIElement item)
@@ -77,19 +77,19 @@ public abstract class UIList : UIElement, IElementParent, IList<UIElement>
 
 	public void Insert(int index, UIElement item)
 	{
-		OnListUpdated?.Invoke();
+		ListUpdated?.Invoke();
 		throw new NotImplementedException();
 	}
 
 	public bool Remove(UIElement item)
 	{
-		OnListUpdated?.Invoke();
+		ListUpdated?.Invoke();
 		throw new NotImplementedException();
 	}
 
 	public void RemoveAt(int index)
 	{
-		OnListUpdated?.Invoke();
+		ListUpdated?.Invoke();
 		throw new NotImplementedException();
 	}
 
