@@ -1,6 +1,8 @@
 ﻿using PMDDesktop.Requests.Permissions;
 using PMDDesktop.Requests.Roles;
+using PMDDesktop.Requests.Species;
 using PMDDesktop.Requests.Users;
+using PMDDesktop.Server.Assets.Data;
 using PMDDesktop.Server.Users;
 using PMDDesktop.Server.Users.Roles;
 
@@ -69,6 +71,17 @@ internal static class GenericResponseCreators
 			DataName = ofPermission.DataName,
 			FriendlyDescription = ofPermission.FriendlyDescription,
 			FriendlyName = ofPermission.FriendlyName
+		};
+
+	}
+
+	internal static SpeciesInfoResponse CreateSpeciesInfoResponse(Assets.Data.Species ofSpecies)
+	{
+
+		return new()
+		{
+			Path = ofSpecies.Path,
+			VariantIDs = [.. ofSpecies.GetVariants().Select(variant => variant.Path)],
 		};
 
 	}

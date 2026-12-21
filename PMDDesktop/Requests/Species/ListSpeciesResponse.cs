@@ -3,6 +3,6 @@
 public class ListSpeciesResponse : ServerJsonResponse
 {
 
-	public required DataIDPath[] SpeciesIDs { get; init; }
+	public required SpeciesInfoResponse[] Species { get; init; }
 
 }
