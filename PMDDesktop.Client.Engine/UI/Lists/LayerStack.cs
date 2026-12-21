@@ -35,7 +35,7 @@ public class LayerStack : UIList
 
 	private void SetElementSize(UIElement element)
 	{
-		element.Rect = new(Point.Zero, Rect.Size);
+		element.Rect = new(FPoint.Zero, Rect.Size);
 	}
 
 	private void CalculatePreferredSize()

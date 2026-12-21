@@ -16,6 +16,6 @@ public interface IElementParent
 	/// <remarks>This also affects things like hovers & clicks.</remarks>
 	public Rect GetWindowClippingArea();
 
-	public Rect GetWindowRelativeRect();
+	public FRect GetWindowRelativeRect();
 
 }

@@ -11,15 +11,15 @@ public class Aligner(UIElement initalElement, Aligner.HorizontalAlignment horizo
 	public HorizontalAlignment Horizontal { get; set; } = horizontal;
 	public VerticalAlignment Vertical { get; set; } = vertical;
 
-	protected override Rect CalculateContainedRect()
+	protected override FRect CalculateContainedRect()
 	{
 
-		Point size = new(
+		FPoint size = new(
 			Math.Min(ContainedElement.PreferredSize.X, Rect.W),
 			Math.Min(ContainedElement.PreferredSize.Y, Rect.H)
 		);
 
-		Point start = Point.Zero;
+		FPoint start = FPoint.Zero;
 
 		switch (Horizontal)
 		{
@@ -51,7 +51,7 @@ public class Aligner(UIElement initalElement, Aligner.HorizontalAlignment horizo
 				break;
 		}
 
-		return new Rect(start, size);
+		return new FRect(start, size);
 
 	}
 

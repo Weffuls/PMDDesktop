@@ -4,9 +4,9 @@ namespace PMDDesktop.Client.Engine.UI.Wrappers;
 
 public class Frame(UIElement initalElement) : Wrapper(initalElement)
 {
-	protected override Rect CalculateContainedRect()
+	protected override FRect CalculateContainedRect()
 	{
-		return new Rect(Point.One, Rect.Size - Point.One * 2);
+		return new(FPoint.One, Rect.Size - FPoint.One * 2);
 	}
 
 	protected override Point CalculatePreferredSize()

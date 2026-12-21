@@ -68,7 +68,7 @@ public abstract class UIElement
 
 	#region Rect & Sizing
 
-	public Rect Rect
+	public FRect Rect
 	{
 		get;
 		internal set
@@ -98,13 +98,13 @@ public abstract class UIElement
 		}
 	}
 
-	public Rect GetWindowRelativeRect()
+	public FRect GetWindowRelativeRect()
 	{
 
 		if (Parent is null)
 			throw new NullReferenceException($"Cannot {nameof(GetWindowClippingArea)} when {this}'s {nameof(Window)} is null!");
 
-		return Rect + new Rect(Parent.GetWindowRelativeRect().Position, Point.Zero);
+		return Rect + new FRect(Parent.GetWindowRelativeRect().Position, FPoint.Zero);
 
 	}
 
@@ -129,11 +129,22 @@ public abstract class UIElement
 			throw new NullReferenceException($"Cannot render when {this}'s {nameof(Window)} is null!");
 		Renderer renderer = Window.Renderer;
 
-		Rect windowRect = GetWindowRelativeRect();
+		FRect windowRect = GetWindowRelativeRect();
+		Rect expandedWindowRect =
+		new(
+			new(
+				(int)MathF.Floor(windowRect.X),
+				(int)MathF.Floor(windowRect.Y)
+			),
+			new(
+				(int)MathF.Ceiling(windowRect.W),
+				(int)MathF.Ceiling(windowRect.H)
+			)
+		);
 		Rect clippingRect = GetWindowClippingArea();
 
 		// Pre-render setup
-		bool canDraw = Rect.GetRectIntersection(windowRect, clippingRect, out Rect finalClippingArea);
+		bool canDraw = CSDL.Video.Rect.GetRectIntersection(expandedWindowRect, clippingRect, out Rect finalClippingArea);
 
 		if (!canDraw)
 			return;

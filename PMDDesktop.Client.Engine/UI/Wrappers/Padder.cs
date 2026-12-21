@@ -109,9 +109,9 @@ public class Padder(UIElement initalElement) : Wrapper(initalElement)
 		UpdateContainedRect();
 	}
 
-	protected override Rect CalculateContainedRect()
+	protected override FRect CalculateContainedRect()
 	{
-		return new Rect(new Point(Left, Top), Rect.Size - new Point(Left + Right, Top + Bottom));
+		return new(new(Left, Top), Rect.Size - new FPoint(Left + Right, Top + Bottom));
 	}
 
 	protected override Point CalculatePreferredSize()

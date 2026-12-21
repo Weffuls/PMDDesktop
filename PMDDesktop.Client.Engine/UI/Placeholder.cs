@@ -27,12 +27,12 @@ public class Placeholder : UIElement
 
 		renderer.DrawColor = Color.Yellow;
 
-		Rect rect = GetWindowRelativeRect();
+		FRect rect = GetWindowRelativeRect();
 
-		FPoint topLeft = (FPoint)rect.Position;
-		FPoint topRight = (FPoint)(rect.Position + new Point(rect.W - 1, 0));
-		FPoint bottomRight = (FPoint)(rect.Position + rect.Size - Point.One);
-		FPoint bottomLeft = (FPoint)(rect.Position + new Point(0, rect.H - 1));
+		FPoint topLeft = rect.Position;
+		FPoint topRight = rect.Position + new FPoint(rect.W - 1.0f, 0.0f);
+		FPoint bottomRight = rect.Position + rect.Size - FPoint.One;
+		FPoint bottomLeft = rect.Position + new FPoint(0.0f, rect.H - 1.0f);
 
 		renderer.RenderLine(new(topLeft, bottomRight));
 		renderer.RenderLine(new(topRight, bottomLeft));

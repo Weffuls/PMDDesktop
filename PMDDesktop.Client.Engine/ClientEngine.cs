@@ -8,7 +8,7 @@ public sealed class ClientEngine
 
 	public enum EngineState { Updating, Rendering, Destroying, Exiting }
 	public EngineState State = EngineState.Updating;
-	public int Scale { get; set; } = 3;
+	public float PixelArtScale { get; set; } = 3;
 	private Queue<EngineWindow> renderQueue = [];
 
 	static ClientEngine()

@@ -73,7 +73,7 @@ public abstract class Wrapper : UIElement, IElementParent
 		PreferredSize = CalculatePreferredSize();
 	}
 
-	protected abstract Rect CalculateContainedRect();
+	protected abstract FRect CalculateContainedRect();
 	protected abstract Point CalculatePreferredSize();
 
 }

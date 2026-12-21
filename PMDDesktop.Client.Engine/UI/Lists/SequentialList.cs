@@ -71,18 +71,18 @@ public class SequentialList : UIList
 	private void UpdateElementSizes()
 	{
 
-		int currentPosition = 0;
+		float currentPosition = 0;
 
 		foreach (UIElement element in this)
 		{
 
-			Point start = Horizontal ? new(currentPosition, 0) : new(0, currentPosition);
+			FPoint start = Horizontal ? new(currentPosition, 0) : new(0, currentPosition);
 
-			Point size = Horizontal ? new(element.PreferredSize.X, Rect.H) : new(Rect.W, element.PreferredSize.Y);
+			FPoint size = Horizontal ? new(element.PreferredSize.X, Rect.H) : new(Rect.W, element.PreferredSize.Y);
 
-			element.Rect = new Rect(start, size);
+			element.Rect = new FRect(start, size);
 
-			int finalAxisSize = Horizontal ? size.X : size.Y;
+			float finalAxisSize = Horizontal ? size.X : size.Y;
 			currentPosition += finalAxisSize + Spacing;
 
 		}
@@ -92,7 +92,7 @@ public class SequentialList : UIList
 	private bool CalculatePreferredSize()
 	{
 
-		Rect earlyRect = Rect;
+		FRect earlyRect = Rect;
 
 		int maxX = 0;
 		int maxY = 0;
