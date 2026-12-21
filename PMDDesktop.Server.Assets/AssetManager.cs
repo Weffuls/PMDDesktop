@@ -90,6 +90,16 @@ public class AssetManager : IEnumerable<Asset>, IAssetIndexable
 
 		Console.WriteLine($"Added Asset ({asset.GetType().Name}): {asset}");
 
+		ClearCache();
+
+	}
+
+	internal void ClearCache()
+	{
+
+		foreach (Asset asset in this)
+			asset.ClearCache();
+
 	}
 
 	public async Task WriteAllAssets()

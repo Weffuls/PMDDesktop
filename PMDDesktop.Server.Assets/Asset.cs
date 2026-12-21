@@ -28,4 +28,9 @@ public abstract class Asset
 		return $"[Asset:{GetType().Name}:{Path}]";
 	}
 
+	public virtual void ClearCache()
+	{
+
+	}
+
 }
