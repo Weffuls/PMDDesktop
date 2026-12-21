@@ -16,6 +16,9 @@ public sealed class Species : Asset
 	public IEnumerable<SpeciesVariant> GetVariants()
 	{
 
+		if (Manager is null)
+			throw new NullReferenceException($"Cannot {nameof(GetVariants)} when detached from a {nameof(Manager)}.");
+
 		variantCache ??= [.. Manager.OfType<SpeciesVariant>().Where(variant => variant.Species.Location == Path)];
 		return variantCache;
 
