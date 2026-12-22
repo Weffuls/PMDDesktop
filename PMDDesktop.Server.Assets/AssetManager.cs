@@ -90,15 +90,12 @@ public class AssetManager : IEnumerable<Asset>, IAssetIndexable
 
 		Console.WriteLine($"Added Asset ({asset.GetType().Name}): {asset}");
 
-		ClearCache();
-
-	}
-
-	internal void ClearCache()
-	{
-
-		foreach (Asset asset in this)
-			asset.ClearCache();
+		foreach (Asset otherAsset in this)
+			if (otherAsset != asset)
+			{
+				otherAsset.CheckAndAddRelationship(asset);
+				asset.CheckAndAddRelationship(otherAsset);
+			}
 
 	}
 

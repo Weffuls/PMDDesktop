@@ -6,12 +6,12 @@ namespace PMDDesktop.Server.Assets.Data;
 public sealed class Species : Asset
 {
 
-	private SpeciesVariant[]? variantCache;
-
 	[JsonConstructor]
 	internal Species(DataIDPath path) : base(path) { }
 
 	public SpeciesEvolutionDetails? EvolvesFrom { get; internal set; }
+
+	private List<SpeciesVariant> variants = [];
 
 	public IEnumerable<SpeciesVariant> GetVariants()
 	{
@@ -19,15 +19,29 @@ public sealed class Species : Asset
 		if (Manager is null)
 			throw new NullReferenceException($"Cannot {nameof(GetVariants)} when detached from a {nameof(Manager)}.");
 
-		variantCache ??= [.. Manager.OfType<SpeciesVariant>().Where(variant => variant.Species.Location == Path)];
-		return variantCache;
+		return variants;
 
 	}
 
-	public override void ClearCache()
+	internal override void CheckAndAddRelationship(Asset asset)
 	{
-		base.ClearCache();
-		variantCache = null;
+
+		base.CheckAndAddRelationship(asset);
+
+		if (asset is SpeciesVariant variant)
+			if (variant.Species.Location == Path)
+				variants.Add(variant);
+
+	}
+
+	internal override void CheckAndRemoveRelationship(Asset asset)
+	{
+
+		base.CheckAndRemoveRelationship(asset);
+
+		if (asset is SpeciesVariant variant)
+			variants.Remove(variant);
+
 	}
 
 }
