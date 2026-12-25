@@ -8,7 +8,10 @@ namespace PMDDesktop.Server.Assets.Data;
 public sealed class SpeciesForm : Asset
 {
 
+	[JsonInclude]
 	public ImmutableArray<AssetReference<PokemonType>> Types { get; internal init; } = [];
+
+	[JsonInclude]
 	public BattleStats Stats { get; internal set; }
 
 	[JsonConstructor]
