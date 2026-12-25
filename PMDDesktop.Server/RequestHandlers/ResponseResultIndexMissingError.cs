@@ -13,7 +13,7 @@ public class ResponseResultIndexMissingError<TObject>(string indexer) : Response
 	/// </summary>
 	public string Indexer { get; private init; } = indexer;
 
-	public override string GetErrorReason() => $"Unable to find a {typeof(Type).Name} with '${Indexer}'.";
+	public override string GetErrorReason() => $"Unable to find a {typeof(TObject).Name} with index '{Indexer}'.";
 	public override int GetStatusCode() => 400;
 
 }
