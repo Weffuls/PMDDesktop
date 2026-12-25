@@ -1,6 +1,8 @@
 ﻿using PMDDesktop.Requests.Permissions;
 using PMDDesktop.Requests.Roles;
 using PMDDesktop.Requests.Species;
+using PMDDesktop.Requests.Species.Forms;
+using PMDDesktop.Requests.Species.Variants;
 using PMDDesktop.Requests.Users;
 using PMDDesktop.Server.Assets.Data;
 using PMDDesktop.Server.Users;
@@ -82,6 +84,31 @@ internal static class GenericResponseCreators
 		{
 			Path = ofSpecies.Path,
 			VariantIDs = [.. ofSpecies.GetVariants().Select(variant => variant.Path)],
+		};
+
+	}
+
+	internal static SpeciesVariantInfoResponse CreateSpeciesVariantInfoResponse(SpeciesVariant ofVariant)
+	{
+
+		return new()
+		{
+			Path = ofVariant.Path,
+			SpeciesPath = ofVariant.Species.Location,
+			DefaultFormID = ofVariant.DefaultForm.Location,
+			OtherFormIDs = [.. ofVariant.OtherForms.Select(refer => refer.Location)]
+		};
+
+	}
+
+	internal static SpeciesFormInfoResponse CreateSpeciesFormInfoResponse(SpeciesForm ofForm)
+	{
+
+		return new()
+		{
+			Path = ofForm.Path,
+			BattleStats = ofForm.Stats,
+			Types = [.. ofForm.Types.Select(refer => refer.Location)]
 		};
 
 	}
