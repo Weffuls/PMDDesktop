@@ -69,6 +69,18 @@ public class BuildSpeciesTests(BuildSpeciesFixture fixture) : IClassFixture<Buil
 		Assert.NotEmpty(fixture.assets.OfType<Species>());
 	}
 
+	[Fact]
+	public void ContainsAtLeastOneSpeciesPortraits()
+	{
+		Assert.NotEmpty(fixture.assets.OfType<SpeciesPortraits>());
+	}
+
+	[Fact]
+	public void ContainsAtLeastOneSpeciesSprites()
+	{
+		Assert.NotEmpty(fixture.assets.OfType<SpeciesSprites>());
+	}
+
 	#endregion Existence
 
 	#region Linked Data
